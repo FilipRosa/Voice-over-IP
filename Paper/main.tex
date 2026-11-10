@@ -1,0 +1,123 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{titling}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[slovak]{babel}
+\usepackage{inconsolata}
+
+\usepackage{parskip}
+
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+\definecolor{javakeyword}{RGB}{0,0,180}
+\definecolor{javastring}{RGB}{163,21,21}
+\definecolor{javacomment}{RGB}{0,128,0}
+
+\lstdefinestyle{javastyle}{
+language=Java,
+    backgroundcolor=\color{white},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{javakeyword}\bfseries,
+    stringstyle=\color{javastring},
+    commentstyle=\color{javacomment}\itshape,
+    numberstyle=\tiny\color{gray},
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{gray},
+    captionpos=b,
+    moredelim=[is][\color{javanumber}]{§}{§},
+    morekeywords={User, ParkingSpot, Reservation, LoginActivity, AppCompatActivity, Bundle, Intent}
+    literate=
+        {á}{{\'a}}1 {č}{{\v{c}}}1 {ď}{{\v{d}}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ľ}{{\v{l}}}1
+        {ĺ}{{\'l}}1 {ň}{{\v{n}}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {š}{{\v{s}}}1 {ť}{{\v{t}}}1
+        {ú}{{\'u}}1 {ý}{{\'y}}1 {ž}{{\v{z}}}1 {Á}{{\'A}}1 {Č}{{\v{C}}}1 {Ď}{{\v{D}}}1
+        {É}{{\'E}}1 {Í}{{\'I}}1 {Ľ}{{\v{L}}}1 {Ň}{{\v{N}}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1
+        {Š}{{\v{S}}}1 {Ť}{{\v{T}}}1 {Ú}{{\'U}}1 {Ý}{{\'Y}}1 {Ž}{{\v{Z}}}1
+}
+
+\lstdefinelanguage{XML}{
+    morestring=[b]",
+    morestring=[s]{>}{<},
+    morecomment=[s]{<?}{?>},
+    stringstyle=\color{red},
+    identifierstyle=\color{blue},
+    keywordstyle=\color{cyan},
+    morekeywords={xmlns,version,type,name},
+}
+
+\lstdefinestyle{xmlstyle}{
+    language=XML,
+    basicstyle=\ttfamily\small,
+    numbers=none,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=10pt,
+    backgroundcolor=\color{white},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{gray},
+    captionpos=b
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=1\linewidth]{images/logo_FEI_cz.png}\par\vspace{1cm}
+    
+    \vspace{1cm}
+    {\Large\textbf{Vysoká škola báňská – Technická univerzita Ostrava}}\\
+    {\large Fakulta elektrotechniky a informatiky}\par
+    \vspace{2.5cm}
+    
+    {\Huge\bfseries WebRTC a jeho využitie mimo webový prehliadač\par}
+    \vspace{2cm}
+    
+    {\Large Referát do predmetu VoIP I\par}
+    \vspace{2.5cm}
+
+    {\large
+    Filip Rosa \\ ROS0108
+    }
+    
+    \vfill
+    {\large Ostrava, 2026}
+\end{titlepage}
+
+\newpage
+
+\tableofcontents % content
+
+\newpage
+\listoffigures % list of figures
+
+\newpage
+\input{chapters/intro.tex}
+
+\newpage
+\input{chapters/stav.tex}
+
+\newpage
+\input{chapters/popis.tex}
+
+\newpage
+\input{chapters/nazor.tex}
+
+\newpage
+\input{chapters/zaver.tex}
+
+\newpage
+\input{chapters/referencie.tex}
+
+\end{document}
