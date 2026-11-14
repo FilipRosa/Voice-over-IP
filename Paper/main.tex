@@ -11,8 +11,12 @@
 \usepackage{xcolor}
 \usepackage[slovak]{babel}
 \usepackage{inconsolata}
+\usepackage[czech=quotes]{csquotes}
 
 \usepackage{parskip}
+
+\usepackage[backend=biber, style=iso-numeric, alldates=iso]{biblatex}
+\addbibresource{bibliography/SampleBib.bib}
 
 \definecolor{codebg}{rgb}{0.95,0.95,0.95}
 \definecolor{javakeyword}{RGB}{0,0,180}
@@ -101,6 +105,9 @@ language=Java,
 
 \newpage
 \listoffigures % list of figures
+
+\newpage
+\input{chapters/skratky.tex}
 
 \newpage
 \input{chapters/intro.tex}

@@ -1,1 +1,64 @@
 \section{Súčasný stav riešenej problematiky}
+\subsection*{Charakteristika WebRTC}
+WebRTC je protokol, ktorého implementácia umožňuje komunikáciu s inou implementáciou pomocou zvuku, videa a dáta sú posielanú čo možno najkratšou cestou medzi dvoma učastníkmi. \cite{rfc-8825}
+
+Vznikol vďaka potrebe nasadenia interaktívnych riešení pracujúcich v reálnom čase.
+Prvé pokusy o vývoj univerzálneho riešenia sa však ukázali ako náročné - závislosť na špeciálnych sieťach, špeciálnom hardvéri a softvéri na mieru.
+S rastúcou dostupnosťou šírky pásma a rýchlejším hardvérom sa postupne prekážky znižovali až na jednu - neexistujúcom jednotnom súbore komunikačných protokolov.
+V posledných rokoch sa však začali používať nové platformy pre nasadenie v podobe aplikácií vstavaných do prehliadačov alebo webové aplikácie.
+
+Štandard RFC-8825 definuje nasledovné pojmy, ktoré popisujú WebRTC:
+\begin{itemize}
+    \item \textbf{Application Programming Interface (API):} Súbor volaní a udalostí, zvyčajne viazaných na programovací jazyk.
+    \item \textbf{Browser:} Aplikácia pre prístup k webových stránkam alebo aplikáciám.
+    \item \textbf{Data Channel:} Abstrakcia, ktorá umožňuje spracovanie údajov odosielané medzi koncovými bodmi WebRTC formou správ.
+    \item \textbf{ICE Agent:} Implementácia protokolu ICE.
+    \item \textbf{Interactive:} Komunikácia medzi viacerými stranami, kde sa očakáva, že konanie jednej strany môže spôsobiť reakciu druhej strany a túto reakciu môže pozorovať prvá strana, kde celkový čas potrebný na akciu je v rozsahu maximálne stovky milisekúnd.
+    \item \textbf{Media:} Zvukový a obrazový obsah.
+    \item \textbf{Media Path:} Cesta, ktorou sa mediálne dáta širia z jedného koncového bodu WebRTC do druhého.
+    \item \textbf{Protocol:} Špecifikácia súboru dátových jednotiek, ich zastúpenie a pravidlá ich prenosu s ich definovanou sémantikou.
+    \item \textbf{Real-Time Media:} Médiá, kde generovanie a zobrazenie správ prebiehajú tesne vedľa seba v čase, nie viac ako stovky milisekúnd.
+    \item \textbf{SDP Agent:} Implementácia SDP protokolu.
+    \item \textbf{Signaling:} Komunikácia, ktorá sa deje za účelom vytvárať, spravovať a kontrolovať mediálne a dátové cesty.
+    \item \textbf{Signaling Path:} Použité komunikačné kanály medzi entitami zúčastňujúcimi sa na signalizácii na prenos signalizácie.
+    \item \textbf{WebRTC Browser:} Niečo, čo je v súhlade s protokolom špecifikácie vypracovaným IETF a špecifikáciou JavaScript API definovaným W3C.
+    \item \textbf{WebRTC Non-Browser:} Niečo, čo zodpovedá špecifikácii protokolu IETF, ale netvrdí, že implementuje JavaScript API.
+    \item \textbf{WebRTC Endpoint:} Buď WebRTC Browser alebo WebRTC Non-Browser.
+    \item \textbf{WebRTC-Compatible Endpoint:} Koncový bod, ktorý je schopný úspešne komunikovať s koncovým bodom WebRTC.
+    \item \textbf{WebRTC Gateway:} WebRTC kompatibilný koncový bod, ktorý sprostredkováva mediálnu prevádzku entitám, ktoré nepoužívajú WebRTC.
+\end{itemize}
+
+Pre prehliadač je potrebné špecifikovať protokoly, ktoré sa používajú k vzájomnej komunikácii bez akýchkoľvek sprostredkujúcich serverov a API, ktoré sú ponúkané pre JavaScript aplikácie na využitie funkcií prehliadača.
+Definujú sa preto skupiny funkcií, ktoré sú potrebné v prehliadači. V rámci každej skupiny je dôležité zachovať slobodu inovácií (akákoľvek implementácia schopná komunikovať podľa rozhraní je platná implementácia) a schopnosť globálnej komunikácie (existencia základných špecifikácií nezaťažených otázkami práv duševného vlastníctva a formáty a protokoly špecifikované tak, aby umožnili nezávislú implementáciu).
+
+\begin{itemize}
+    \item \textbf{Data transport:} TCP/UDP a prostriedky na bezpečené nastavenie prepojenia medzi subjektmi
+    \item \textbf{Data framing:} RTP, SCTP, DTLS
+    \item \textbf{Data formats:} Špecifikácie kodekov, špecifikácie formátov a funkčné špecifikácie pre dáta prenášané medzi systémami.
+    \item \textbf{Connection management:} SDP, SIP, XMPP, Jingle
+    \item \textbf{Presentation and control:} Funkcie a rozhrania, ktoré zabezpečujú interakcie používateľa so systémom.
+    \item \textbf{Local system support functions:} Funkcie, ktoré nemusia byť jednotne špecifikované, pretože každý účastník ich môže implementovať podľa vlastného výberu, napr. potlačenie ozveny, lokálne mechanizmy autentifikácie a autorizácie, lokálne nahrávanie rozhovorov.
+\end{itemize}
+
+Pre správnu funkčnosť technológie musia koncové body WebRTC implementovať niekoľko protokolov.
+
+Pre prenos dát v súvislosti s odosielaním a prijímaním dát cez sieťové rozhrania, výber adries sieťovej vrstvy a interakcia s akýmikoľvek sprostredkovateľskými entitami, ktoré spracovávajú dáta ale neupravujú ich sa používa TURN NAT.
+Pre prenos médií je nutné implementovať zabezpečený prenos pomocou SRTP.
+Koncové body, ktoré prenášajú zvuk alebo video musia implementovať kodeky a profily špecifikované v RFC-7874 a RFC-7742, napríklad Opus alebo PCMA/PCMU.
+Pre správu pripojenia sú nutné protokoly JSEP, rtcp-mux a ICE.
+
+
+
+\subsection*{Využitie WebRTC vo webových prehliadačoch}
+
+
+
+
+
+\subsection*{Využitie WebRTC mimo webového prehliadača}
+
+
+
+
+
+\subsection*{Existujúce WebRTC riešenia}
