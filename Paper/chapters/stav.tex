@@ -1,11 +1,9 @@
 \section{Súčasný stav riešenej problematiky}
 \subsection*{Charakteristika WebRTC}
-WebRTC je protokol, ktorého implementácia umožňuje komunikáciu s inou implementáciou pomocou zvuku, videa a dáta sú posielanú čo možno najkratšou cestou medzi dvoma učastníkmi. \cite{rfc-8825}
-
-Vznikol vďaka potrebe nasadenia interaktívnych riešení pracujúcich v reálnom čase.
-Prvé pokusy o vývoj univerzálneho riešenia sa však ukázali ako náročné - závislosť na špeciálnych sieťach, špeciálnom hardvéri a softvéri na mieru.
-S rastúcou dostupnosťou šírky pásma a rýchlejším hardvérom sa postupne prekážky znižovali až na jednu - neexistujúcom jednotnom súbore komunikačných protokolov.
-V posledných rokoch sa však začali používať nové platformy pre nasadenie v podobe aplikácií vstavaných do prehliadačov alebo webové aplikácie.
+WebRTC je súbor protokolov a technológií, ktoré umožňjú interaktívnu komunikáciu v reálnom čase.
+Umožňuje prenos zvuku, obrazu a ďalších dát medzi koncovými bodmi.
+Samotný prenos môže v závislosti od sieťových podmienok prebiehať priamo medzi koncovými bodmi alebo prostredníctvom sprostredkujúcej entity.
+Špecifikácia WebRTC pritom rozlišuje WebRTC prehliadač (WebRTC Browser) a WebRTC koncový bod mimo prehliadača (WebRTC Non-Browser).\cite{rfc-8825}
 
 Štandard RFC-8825 definuje nasledovné pojmy, ktoré popisujú WebRTC:
 \begin{itemize}
@@ -40,45 +38,38 @@ Definujú sa preto skupiny funkcií, ktoré sú potrebné v prehliadači. V rám
     \item \textbf{Local system support functions:} Funkcie, ktoré nemusia byť jednotne špecifikované, pretože každý účastník ich môže implementovať podľa vlastného výberu, napr. potlačenie ozveny, lokálne mechanizmy autentifikácie a autorizácie, lokálne nahrávanie rozhovorov.
 \end{itemize}
 
-Pre správnu funkčnosť technológie musia koncové body WebRTC implementovať niekoľko protokolov.
+\subsection*{Protokoly WebRTC}
 
-Pre prenos dát v súvislosti s odosielaním a prijímaním dát cez sieťové rozhrania, výber adries sieťovej vrstvy a interakcia s akýmikoľvek sprostredkovateľskými entitami, ktoré spracovávajú dáta ale neupravujú ich sa používa TURN NAT.
-Pre prenos médií je nutné implementovať zabezpečený prenos pomocou SRTP.
-Koncové body, ktoré prenášajú zvuk alebo video musia implementovať kodeky a profily špecifikované v RFC-7874 a RFC-7742, napríklad Opus alebo PCMA/PCMU.
-Pre správu pripojenia sú nutné protokoly JSEP, rtcp-mux a ICE.
+WebRTC je založené na kombinácii viacerých protokolov, pričom každý z nich zabezpečuje inú časť komunikácie.
 
-\subsection*{Využitie WebRTC vo webových prehliadačoch}
+\textbf{ICE}
 
-WebRTC v prehliadači môžeme použiť v dvoch use-casoch, a to ako Browser-to-Browser (určená primárne pre videkomunikáciu) a Browser-Gateway/Server (určená primárne pre audio komunikáciu).\cite{rfc-7478}
+ICE je určené pre nájdenie cesty medzi dvoma koncovými bodmi.
+Pri komunikácii sa koncové zariadenia často nachádzajú za NAT alebo firewallom, a preto ich lokálna IP adresa nemusí byť priamo dostupná druhému účastníkovi.
+ICE umožňuje agentom nájsť dostatok informácií o jednotlivých topológiách a potenciálne nájsť jednu alebo viacero ciest, na ktorých sa môže zostaviť dátové spojenie. \cite{rfc-8445}
 
-Browser-to-Browser komunikácia funguje tak, že je dvaja alebo viacerí používatelia si načítajú webovú aplikáciu pre video/audio komunikáciu do svojich prehliadačov.
-Webová služba publikuje informácie o stave prihlásenia používateľa odosielaním aktualizácií na web aplikácie v prehliadačoch.
-Keď si jeden online používateľ vyberie partnera, inicializujú sa prehliadače dvoch partnerov a vytvorí sa audiovizuálna komunikačná relácia 1:1.
-Pozvaný používateľ môže reláciu buď prijať alebo odmietnuť.
+\textbf{STUN a TURN}
 
-Browser-Gateway/Server využíva toho, že mobilný operátor umožňuje zákazníkom používať webový prehliadač na prístup k ich službám.
-Po prihlásení môže používateľ prijímať hovory rovnakým spôsobom ako pri využívaní mobilného telefónu.
+STUN umožňuje koncovému zariadeniu zistiť verejne dostupnú adresu a port, po ktorým je viditeľné z internetu.
+TURN poskytuje sprostredkujúci server, cez ktorý je možné prenášať dáta v prípade, že medzi koncovými bodmi nie je možné vytvoriť priame spojenie.
 
-\subsection*{Využitie WebRTC mimo webového prehliadača}
+\textbf{RTP a SRTP}
 
-Pre použitie WebRTC mimo webového prehliadača sa používajú tzv. WebRTC gateways, ktoré umožňujú výmenu médií medzi koncovými bodmi WebRTC na jednej strane a ostatnými typmi zariadení na druhej strane.
-Brána však bude mať obmedzené funkcie, ktoré môže ponúknuť, napríklad brána do telefónneho systému nebude schopná prenášať dáta alebo video.
-Deje sa tak preto, že funkcie, ktoré sú potrebné v koncových bodov WebRTC nie sú povinné pre WebRTC gateways.
-Predpokladá sa, že WebRTC gateway bude schopná si tieto funkcie vyjednať.
+RTP sa využíva pre prenos zvuku a videa.
+Samotné RTP však neposkytuje dostatočnú ochranu komunikácie, preto WebRTC vyžaduje SRTP, ktoré poskytuje ochranu prenášaných multimediálnych dát pred neoprávneným odpočúvaním alebo zmenou.
 
-WebRTC gateway by sa mala nasadiť tam, kde je to možné dosiahnuť so statickou IP adresou, pretože nemusí podporovať plné ICE, môže implementovať iba ICE-Lite.
-Očakáva sa, že WebRTC gateway so statickou IP nebude musieť skrývať svoje umiestnenie, a preto nemusí podporovať funkčnosť iba cez TURN server, namiesto toho môže produkovať iba Host ICE kandidátov.
-Ak brána slúži ako mediálny prenos do inej RTP domény, môže zvoliť podporu funkcií dostupných iba v danej sieti.
-Nemusí preto podporovať BUNDLE, RTCP, rtcp-mux.
-Musí však podporovať DTLS-SRTP, pretože je to potrebné pre spoluprácu s koncovými bodmi WebRTC.
+\textbf{DTLS-SRTP}
 
-\subsection*{Existujúce WebRTC riešenia}
+DTLS sa využíva pre zabezpečenie komunikácie SRTP.
+Kombinácia DTLS a SRTP umožňuje vytvoriť zabezpečený multimediálny kanál medzi koncovými bodmi.
 
-WebRTC pre používanie mimo webového prehliadača je možné implementovať jedným z nasledovných riešení:
-\begin{itemize}
-    \item \textbf{libwebrtc}
-    \item \textbf{Google WebRTC Native API}
-    \item \textbf{Pion WebRTC}
-    \item \textbf{aiortc}
-    \item \textbf{GStreamer}
-\end{itemize}
+\textbf{SCTP a DataChannel}
+
+Prostredníctvom RTCDataChannel je možné medzi koncovými bodmi prenášať aj aplikačné dáta.
+Na tento účel sa využíva SCTP prenášané cez DTLS.
+
+\textbf{SDP a JSEP}
+
+Pre vytvorenie spojenia je nutné, aby si koncové body vymenili informácie o vlastnostiach komunikácie, napríklad podporovaných kodekoch.
+Pre tento účel sa využíva SDP.
+JSEP definuje prácu s SDP v prostredí WebRTC.

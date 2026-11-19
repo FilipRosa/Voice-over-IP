@@ -1,5 +1,6 @@
 \section{Popis vybranej technológie}
 
+\subsection*{Zabezpečenie hlasovej a videokomunikácie cez WebRTC}
 
 
 
@@ -9,18 +10,60 @@
 
 
 
+\subsection*{WebRTC vo webových prehliadačoch}
+
+
+WebRTC v prehliadači môžeme použiť v dvoch use-casoch, a to ako Browser-to-Browser (určená primárne pre videkomunikáciu) a Browser-Gateway/Server (určená primárne pre audio komunikáciu).\cite{rfc-7478}
+
+Browser-to-Browser komunikácia funguje tak, že je dvaja alebo viacerí používatelia si načítajú webovú aplikáciu pre video/audio komunikáciu do svojich prehliadačov.
+Webová služba publikuje informácie o stave prihlásenia používateľa odosielaním aktualizácií na web aplikácie v prehliadačoch.
+Keď si jeden online používateľ vyberie partnera, inicializujú sa prehliadače dvoch partnerov a vytvorí sa audiovizuálna komunikačná relácia 1:1.
+Pozvaný používateľ môže reláciu buď prijať alebo odmietnuť.
+
+Browser-Gateway/Server využíva toho, že mobilný operátor umožňuje zákazníkom používať webový prehliadač na prístup k ich službám.
+Po prihlásení môže používateľ prijímať hovory rovnakým spôsobom ako pri využívaní mobilného telefónu.
+
+
+
+
+\subsection*{WebRTC mimo webového prehliadača}
+
+
+Pre použitie WebRTC mimo webového prehliadača sa používajú tzv. WebRTC gateways, ktoré umožňujú výmenu médií medzi koncovými bodmi WebRTC na jednej strane a ostatnými typmi zariadení na druhej strane.
+Brána však bude mať obmedzené funkcie, ktoré môže ponúknuť, napríklad brána do telefónneho systému nebude schopná prenášať dáta alebo video.
+Deje sa tak preto, že funkcie, ktoré sú potrebné v koncových bodov WebRTC nie sú povinné pre WebRTC gateways.
+Predpokladá sa, že WebRTC gateway bude schopná si tieto funkcie vyjednať.
+
+WebRTC gateway by sa mala nasadiť tam, kde je to možné dosiahnuť so statickou IP adresou, pretože nemusí podporovať plné ICE, môže implementovať iba ICE-Lite.
+Očakáva sa, že WebRTC gateway so statickou IP nebude musieť skrývať svoje umiestnenie, a preto nemusí podporovať funkčnosť iba cez TURN server, namiesto toho môže produkovať iba Host ICE kandidátov.
+Ak brána slúži ako mediálny prenos do inej RTP domény, môže zvoliť podporu funkcií dostupných iba v danej sieti.
+Nemusí preto podporovať BUNDLE, RTCP, rtcp-mux.
+Musí však podporovať DTLS-SRTP, pretože je to potrebné pre spoluprácu s koncovými bodmi WebRTC.
+
+
+\subsection*{WebRTC mimo webového prehliadača}
+
+WebRTC je možné použiť aj v aplikáciách, ktoré nie sú založené na webovom prehliadači.
 
 
 
 
 
+\subsection*{Existujúce WebRTC riešenia}
+
+WebRTC pre používanie mimo webového prehliadača je možné implementovať jedným z nasledovných riešení:
+\begin{itemize}
+    \item \textbf{libwebrtc}
+    \item \textbf{Google WebRTC Native API}
+    \item \textbf{Pion WebRTC}
+    \item \textbf{aiortc}
+    \item \textbf{GStreamer}
+\end{itemize}
 
 
 
 
-
-
-\subsection*{Výhody a navýhody WebRTC mimo prehliadač}
+\subsection*{Výhody a nevýhody WebRTC mimo prehliadača}
 \textbf{Výhody:}
 \begin{itemize}
     \item Nezávislosť od webového prehliadača.
