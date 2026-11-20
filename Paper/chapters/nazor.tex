@@ -1,1 +1,18 @@
 \section{Vlastný názor na tému a problematiku a vlastný možný prínos}
+
+WebRTC považujem za veľmi vhodnú a užitočnú technológiu pre realizovanie hlasovej a videokomunikácie v prehliadačoch a natívnych aplikáciách.
+
+Na základe spracovania problematiky som dospel k nasledovným záverom.
+
+Bezpečná komunikácia je založená najmä na kombinácii DTLS a SRTP.
+DTLS sa využíva na bezpečné vytvorenie kryptografických parametrov a SRTP následne zabezpečuje prenos zvukových a obrazových dát.
+Dôležitú úlohu zohráva aj ICE, ktoré umožňuje nájsť vhodnú cestu medzi koncovými bodmi.
+
+Hlavný rozdiel medzi WebRTC v prehliadači a WebRTC mimo prehliadača spočíva v spôsobe integrácie.
+Webový prehliadač poskytuje aplikácii štandardizované JavaScript API, zatiaľ čo natívna Android aplikácia využíva WebRTC priamo prostredníctvom vlastnej implementácie alebo knižnice.
+
+Za hlavné výhody WebRTC mimo webový prehliadač považujem možnosť integrácie hlasovej a videokomunikácie priamo do natívnej aplikácie, čo poskytuje väčšiu kontrolu nad funkciami operačného systému.
+Nevýhodou je najmä vyššia náročnosť implementácie, potreba riešenia signalizácie a správa sieťových a bezpečnostných komponentov.
+
+Môj vlastný prínos je vytvorenie diagramu architektúry WebRTC komunikácie medzi dvoma natívnymi Android klientami.
+Jeho cieľom je znázorniť jednotlivé komponenty a spôsob, akým medzi nimi prebieha signalizácia a prenos mediálnych dát.

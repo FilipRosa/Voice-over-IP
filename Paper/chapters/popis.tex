@@ -2,82 +2,99 @@
 
 \subsection*{Zabezpečenie hlasovej a videokomunikácie cez WebRTC}
 
+WebRTC prenáša dáta medzi koncovými bodmi v zašifrovanej podobe.
+Využíva sa kombinácia protokolov DTLS a SRTP, pomocou ktorých sa zabezpečuje autentizácia koncových bodov, dohodnutie kryptografických parametrov a následné šifrovanie prenášaných médií. \cite{rfc-8827}
 
+Pre prenos zvuku a videa sa používa SRTP.
+Poskytuje ochranu RTP paketov pred odpočúvaním a neoprávnenou zmenou ich obsahu.
 
+Kľúče potrebné na zabezpečenie SRTP sa medzi koncovými bodmi neposielajú priamo.
+Na ich bezpečné poslanie sa používa DTLS.
+DTLS teda zabezpčení dohodnutie kľúčov a SRTP ich bezpečný prenos.
 
+Z pohľadu používateľa prebieha vytvorenie zabezpčenej komunikácie automaticky ako súčasť vytvárania WebRTC spojenia.
+Aplikácia preto nemusí implementovať vlastný mechanizmus šifrovania.
+Musí si však zabezpečiť správnu signalizáciu a ochranu signalizačného kanálu, pretože samotná signalizácia nie je súčasťou WebRTC.
 
-
-
-
+Taktiež je potrebné rozlišovať medzi zabezpečením transportu médií a end-to-end šifrovaním.
+DTLS-SRTP chráni mediálny prenos medzi príslušnými WebRTC koncovými bodmi.
+Ak je do komunikácie zapojený server, napríklad SFU, spôsob ochrany médií závisí od konkrétnej architektúry.
+Skutočné end-to-end šifrovanie vyžaduje ďalšiu vrstvu zabezpečenia nad rámec DTLS-SRTP.
 
 \subsection*{WebRTC vo webových prehliadačoch}
 
+WebRTC poskytuje webovej aplikácii rozhrania umožňujúce prístup k lokálnym médiám a vytvorenie komunikačného spojenia s iným koncovým bodom.
+Komunikácia môže prebiehať medzi dvoma prehliadačmi alebo medzi prehliadačom a server alebo gateway komponentou. \cite{rfc-7478}
 
-WebRTC v prehliadači môžeme použiť v dvoch use-casoch, a to ako Browser-to-Browser (určená primárne pre videkomunikáciu) a Browser-Gateway/Server (určená primárne pre audio komunikáciu).\cite{rfc-7478}
+Pri komunikácii Browser-to-Browser sa používatelia pripoja k webovej aplikácii prostredníctvom svojich prehliadačov.
+Webová aplikácia zabezpčuje používateľské rozhranie a signalizáciu potrebnú na vytvorenie spojenia.
+Samotný audio/video prenos však nemusí prechádzať cez webový server.
+Po úspešnom vytvorení WebRTC spojenia môžu byť dáta prenášané priamo medzi koncovými bodmi.
 
-Browser-to-Browser komunikácia funguje tak, že je dvaja alebo viacerí používatelia si načítajú webovú aplikáciu pre video/audio komunikáciu do svojich prehliadačov.
-Webová služba publikuje informácie o stave prihlásenia používateľa odosielaním aktualizácií na web aplikácie v prehliadačoch.
-Keď si jeden online používateľ vyberie partnera, inicializujú sa prehliadače dvoch partnerov a vytvorí sa audiovizuálna komunikačná relácia 1:1.
-Pozvaný používateľ môže reláciu buď prijať alebo odmietnuť.
+Zjednodušený priebeh komunikácie pozostáva z niekoľkých krokov.
+Používateľ najprv povolí webovej aplikácii prístup ku kamere alebo mikrofónu.
+Následne aplikácia vytvorí WebRTC spojenie, pripraví SDP ponuku a pomocou signalizačného mechanizmu ju pošle druhému účastníkovi.
+Druhý účastník vytvorí odpoveď, ktorá je rovnakým spôsobom doručená späť.
+Súčasne prebieha získavanie ICE agentov a kontrola dostupnosti jednotlivých sieťových ciest.
+Po úspešnom vytvorení spojenia sa môže začať zabezpečený prenos médií.
 
-Browser-Gateway/Server využíva toho, že mobilný operátor umožňuje zákazníkom používať webový prehliadač na prístup k ich službám.
-Po prihlásení môže používateľ prijímať hovory rovnakým spôsobom ako pri využívaní mobilného telefónu.
-
-
-
-
-\subsection*{WebRTC mimo webového prehliadača}
-
-
-Pre použitie WebRTC mimo webového prehliadača sa používajú tzv. WebRTC gateways, ktoré umožňujú výmenu médií medzi koncovými bodmi WebRTC na jednej strane a ostatnými typmi zariadení na druhej strane.
-Brána však bude mať obmedzené funkcie, ktoré môže ponúknuť, napríklad brána do telefónneho systému nebude schopná prenášať dáta alebo video.
-Deje sa tak preto, že funkcie, ktoré sú potrebné v koncových bodov WebRTC nie sú povinné pre WebRTC gateways.
-Predpokladá sa, že WebRTC gateway bude schopná si tieto funkcie vyjednať.
-
-WebRTC gateway by sa mala nasadiť tam, kde je to možné dosiahnuť so statickou IP adresou, pretože nemusí podporovať plné ICE, môže implementovať iba ICE-Lite.
-Očakáva sa, že WebRTC gateway so statickou IP nebude musieť skrývať svoje umiestnenie, a preto nemusí podporovať funkčnosť iba cez TURN server, namiesto toho môže produkovať iba Host ICE kandidátov.
-Ak brána slúži ako mediálny prenos do inej RTP domény, môže zvoliť podporu funkcií dostupných iba v danej sieti.
-Nemusí preto podporovať BUNDLE, RTCP, rtcp-mux.
-Musí však podporovať DTLS-SRTP, pretože je to potrebné pre spoluprácu s koncovými bodmi WebRTC.
-
+Druhým spôsobom je vytvorenie komunikácie Browser-Gateway/Server.
+V tomto prípade prehliadač komunikuje s komponentou, ktorá sprostredkúva komunikáciu medzi WebRTC a inou komunikačnou technológiou.
 
 \subsection*{WebRTC mimo webového prehliadača}
+\textbf{WebRTC Non-Browser}
 
-WebRTC je možné použiť aj v aplikáciách, ktoré nie sú založené na webovom prehliadači.
+WebRTC Non-Browser implementuje príslušné WebRTC protokoly, nemusí však podporovať JavaScript API.
+Táto vlastnosť umožňuje použiť WebRTC ako súčasť natívnych aplikácií pre mobilné operačné systému (napríklad Android).
+Základné princípy komunikácie zostávajú zachované, teda vytvorenia spojenia pomocou ICE, vyjednanie vlastností komunikácie, zabezpečenie spojenia pomocou DTLS-SRTP a následný prenos audia a videa.
+Rozdiel spočíva predovšetkým v tom, ako je WebRTC integrované do výslednej aplikácie.
 
+WebRTC môže byť v natívnej aplikácii integrované priamo pomocou natívnej alebo multiplatformovej knižnice, akými sú napríklad libwebrtc, Pion WebRTC, aiortc alebo GStreamer.
+Aplikácia tak získava väčšiu kontrolu nad prístupom ku kamere, mikrofónu, reproduktorom a ďaľším rozhraniam operačných systémov.
 
+\textbf{WebRTC Gateway}
 
+WebRTC Gateway predstavuje špecifický typ WebRTC koncového bodu, ktorého úlohou je sprostredkovať komunikáciu medzi WebRTC koncovými bodmi a systémami, ktoré WebRTC nepoužívajú.
+Gateway preto nemusí poskytovať všetky funkcie, ktoré sú dostupné v plnohodnotnom WebRTC koncovom bode.
+Pri komunikácii s WebRTC koncovými bodmi však musí podporovať príslušné mechanizmy zabezpečenia a transportu médií. \cite{rfc-8825}
 
+\subsection*{WebRTC v natívnej Android aplikácii}
 
-\subsection*{Existujúce WebRTC riešenia}
+V natívnej Android aplikácii nie je WebRTC poskytované priamo webovým prehliadačom, ale jeho funkcionalita musí byť integrovaná priamo do aplikácie prostredníctvom príslušnej implementácie alebo knižnice.
 
-WebRTC pre používanie mimo webového prehliadača je možné implementovať jedným z nasledovných riešení:
-\begin{itemize}
-    \item \textbf{libwebrtc}
-    \item \textbf{Google WebRTC Native API}
-    \item \textbf{Pion WebRTC}
-    \item \textbf{aiortc}
-    \item \textbf{GStreamer}
-\end{itemize}
+Základným prvkom komunikácie je vytvorenie spojenia medzi lokálnym a vzdialeným WebRTC koncovým bodom.
+Aplikácia zároveň zabezpečuje prístup ku kamere a mikrofónu a odovzdáva získané audio a video dáta WebRTC vrstve.
 
+Súčasťou je aj signalizačný mechanizmus, ktorý zabezpečuje výmenu informácií potrebných pre vytvorenie spojenia.
+Signalizácia môže byť realizovaná napríklad pomocou HTTP alebo WebSocketu a prenáša najmä SDP a ICE správy.
 
+Po výmene potrebných informácií sa pomocou ICE hľadá vhodná sieťová cesta medzi koncovými bodmi.
+Ak je možné vytvoriť priame spojenie, mediálne dáta môžu byť prenášané priamo medzi zariadeniami.
+V opačnom prípade môže byť na sprostredkovanie použitý TURN server.
 
+\begin{figure}[H]
+    \includegraphics[width=1\linewidth]{images/diagram.png}
+    \caption{WebRTC komunikácia medzi dvomi natívnymi Android zariadeniami}
+\end{figure}
 
 \subsection*{Výhody a nevýhody WebRTC mimo prehliadača}
+
+Použitie WebRTC v prostredí mimo webový prehliadač má mnoho výhod, ale zároveň zvyšuje nároky na implementáciu a údržbu riešenia.
+
 \textbf{Výhody:}
 \begin{itemize}
     \item Nezávislosť od webového prehliadača.
-    \item Možnosť integrácie do natívnych aplikácií.
+    \item Možnosť integrácie hlasovej a video komunikácie priamo do natívnych aplikácií.
     \item Nízka latencia komunikácie.
-    \item Podpora rôznych operačných systémov.
-    \item Šifrovaný prenos dát.
+    \item Priame využitie kamery, mikrofónu a ďalších funkcií operačného systému.
+    \item Využitie štandardizovaných mechanizmov pre zabezpečenie komunikácie.
 \end{itemize}
 
 \textbf{Nevýhody:}
 \begin{itemize}
-    \item Náročnejšia implementácia a konfigurácia.
+    \item Náročnejšia implementácia a konfigurácia v porovnaní s WebRTC v prehliadači.
     \item Potreba riešiť signalizáciu komunikácie.
     \item Komplikovanejšia správa sieťových spojení.
-    \item Rozdiely medzi jednotlivými implementácií.
-    \item Náročnejšia údržba a aktualizácia knižníc.
+    \item Závislosť na konkrétnej WebRTC implementácii.
+    \item Náročnejšia údržba a potreba aktualizácie knižníc.
 \end{itemize}

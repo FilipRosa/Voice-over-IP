@@ -1,6 +1,6 @@
 \section{Súčasný stav riešenej problematiky}
 \subsection*{Charakteristika WebRTC}
-WebRTC je súbor protokolov a technológií, ktoré umožňjú interaktívnu komunikáciu v reálnom čase.
+WebRTC je súbor protokolov a technológií, ktoré umožňujú interaktívnu komunikáciu v reálnom čase.
 Umožňuje prenos zvuku, obrazu a ďalších dát medzi koncovými bodmi.
 Samotný prenos môže v závislosti od sieťových podmienok prebiehať priamo medzi koncovými bodmi alebo prostredníctvom sprostredkujúcej entity.
 Špecifikácia WebRTC pritom rozlišuje WebRTC prehliadač (WebRTC Browser) a WebRTC koncový bod mimo prehliadača (WebRTC Non-Browser).\cite{rfc-8825}
@@ -15,10 +15,10 @@ Samotný prenos môže v závislosti od sieťových podmienok prebiehať priamo 
     \item \textbf{Media:} Zvukový a obrazový obsah.
     \item \textbf{Media Path:} Cesta, ktorou sa mediálne dáta širia z jedného koncového bodu WebRTC do druhého.
     \item \textbf{Protocol:} Špecifikácia súboru dátových jednotiek, ich zastúpenie a pravidlá ich prenosu s ich definovanou sémantikou.
-    \item \textbf{Real-Time Media:} Médiá, kde generovanie a zobrazenie správ prebiehajú tesne vedľa seba v čase, nie viac ako stovky milisekúnd.
+    \item \textbf{Real-Time Media:} Médiá, kde generovanie a zobrazenie správ prebieha tesne vedľa seba v čase, nie viac ako stovky milisekúnd.
     \item \textbf{SDP Agent:} Implementácia SDP protokolu.
     \item \textbf{Signaling:} Komunikácia, ktorá sa deje za účelom vytvárať, spravovať a kontrolovať mediálne a dátové cesty.
-    \item \textbf{Signaling Path:} Použité komunikačné kanály medzi entitami zúčastňujúcimi sa na signalizácii na prenos signalizácie.
+    \item \textbf{Signaling Path:} Použité komunikačné kanály medzi entitami zúčastňujúcimi sa na signalizácii.
     \item \textbf{WebRTC Browser:} Niečo, čo je v súhlade s protokolom špecifikácie vypracovaným IETF a špecifikáciou JavaScript API definovaným W3C.
     \item \textbf{WebRTC Non-Browser:} Niečo, čo zodpovedá špecifikácii protokolu IETF, ale netvrdí, že implementuje JavaScript API.
     \item \textbf{WebRTC Endpoint:} Buď WebRTC Browser alebo WebRTC Non-Browser.
@@ -50,7 +50,7 @@ ICE umožňuje agentom nájsť dostatok informácií o jednotlivých topológiá
 
 \textbf{STUN a TURN}
 
-STUN umožňuje koncovému zariadeniu zistiť verejne dostupnú adresu a port, po ktorým je viditeľné z internetu.
+STUN umožňuje koncovému zariadeniu zistiť verejne dostupnú adresu a port, pod ktorým je viditeľné z internetu.
 TURN poskytuje sprostredkujúci server, cez ktorý je možné prenášať dáta v prípade, že medzi koncovými bodmi nie je možné vytvoriť priame spojenie.
 
 \textbf{RTP a SRTP}
