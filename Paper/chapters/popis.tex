@@ -10,7 +10,7 @@ Poskytuje ochranu RTP paketov pred odpočúvaním a neoprávnenou zmenou ich obs
 
 Kľúče potrebné na zabezpečenie SRTP sa medzi koncovými bodmi neposielajú priamo.
 Na ich bezpečné poslanie sa používa DTLS.
-DTLS teda zabezpčení dohodnutie kľúčov a SRTP ich bezpečný prenos.
+DTLS teda zabezpečí dohodnutie kľúčov a SRTP ich bezpečný prenos.
 
 Z pohľadu používateľa prebieha vytvorenie zabezpčenej komunikácie automaticky ako súčasť vytvárania WebRTC spojenia.
 Aplikácia preto nemusí implementovať vlastný mechanizmus šifrovania.
@@ -24,10 +24,10 @@ Skutočné end-to-end šifrovanie vyžaduje ďalšiu vrstvu zabezpečenia nad r�
 \subsection*{WebRTC vo webových prehliadačoch}
 
 WebRTC poskytuje webovej aplikácii rozhrania umožňujúce prístup k lokálnym médiám a vytvorenie komunikačného spojenia s iným koncovým bodom.
-Komunikácia môže prebiehať medzi dvoma prehliadačmi alebo medzi prehliadačom a server alebo gateway komponentou. \cite{rfc-7478}
+Komunikácia môže prebiehať medzi dvoma prehliadačmi alebo medzi prehliadačom a serverom, prípadne gateway komponentou. \cite{rfc-7478}
 
-Pri komunikácii Browser-to-Browser sa používatelia pripoja k webovej aplikácii prostredníctvom svojich prehliadačov.
-Webová aplikácia zabezpčuje používateľské rozhranie a signalizáciu potrebnú na vytvorenie spojenia.
+Komunikácia Browser-to-Browser využíva, že sa používatelia pripoja k webovej aplikácii prostredníctvom svojich prehliadačov.
+Webová aplikácia zabezpečuje používateľské rozhranie a signalizáciu potrebnú na vytvorenie spojenia.
 Samotný audio/video prenos však nemusí prechádzať cez webový server.
 Po úspešnom vytvorení WebRTC spojenia môžu byť dáta prenášané priamo medzi koncovými bodmi.
 
@@ -45,12 +45,12 @@ V tomto prípade prehliadač komunikuje s komponentou, ktorá sprostredkúva kom
 \textbf{WebRTC Non-Browser}
 
 WebRTC Non-Browser implementuje príslušné WebRTC protokoly, nemusí však podporovať JavaScript API.
-Táto vlastnosť umožňuje použiť WebRTC ako súčasť natívnych aplikácií pre mobilné operačné systému (napríklad Android).
+Táto vlastnosť umožňuje použiť WebRTC ako súčasť natívnych aplikácií pre mobilné operačné systémy (napríklad Android).
 Základné princípy komunikácie zostávajú zachované, teda vytvorenia spojenia pomocou ICE, vyjednanie vlastností komunikácie, zabezpečenie spojenia pomocou DTLS-SRTP a následný prenos audia a videa.
 Rozdiel spočíva predovšetkým v tom, ako je WebRTC integrované do výslednej aplikácie.
 
 WebRTC môže byť v natívnej aplikácii integrované priamo pomocou natívnej alebo multiplatformovej knižnice, akými sú napríklad libwebrtc, Pion WebRTC, aiortc alebo GStreamer.
-Aplikácia tak získava väčšiu kontrolu nad prístupom ku kamere, mikrofónu, reproduktorom a ďaľším rozhraniam operačných systémov.
+Aplikácia tak získava väčšiu kontrolu nad prístupom ku kamere, mikrofónu, reproduktorom a ďaľším rozhraniam operačného systému.
 
 \textbf{WebRTC Gateway}
 
@@ -66,7 +66,7 @@ Základným prvkom komunikácie je vytvorenie spojenia medzi lokálnym a vzdiale
 Aplikácia zároveň zabezpečuje prístup ku kamere a mikrofónu a odovzdáva získané audio a video dáta WebRTC vrstve.
 
 Súčasťou je aj signalizačný mechanizmus, ktorý zabezpečuje výmenu informácií potrebných pre vytvorenie spojenia.
-Signalizácia môže byť realizovaná napríklad pomocou HTTP alebo WebSocketu a prenáša najmä SDP a ICE správy.
+Signalizácia môže byť realizovaná napríklad pomocou HTTP alebo WebSocketu a prenášaná najmä cez SDP a ICE správy.
 
 Po výmene potrebných informácií sa pomocou ICE hľadá vhodná sieťová cesta medzi koncovými bodmi.
 Ak je možné vytvoriť priame spojenie, mediálne dáta môžu byť prenášané priamo medzi zariadeniami.
@@ -74,7 +74,7 @@ V opačnom prípade môže byť na sprostredkovanie použitý TURN server.
 
 \begin{figure}[H]
     \includegraphics[width=1\linewidth]{images/diagram.png}
-    \caption{WebRTC komunikácia medzi dvomi natívnymi Android zariadeniami}
+    \caption{WebRTC komunikácia medzi dvomi Android zariadeniami}
 \end{figure}
 
 \subsection*{Výhody a nevýhody WebRTC mimo prehliadača}

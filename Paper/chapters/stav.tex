@@ -9,11 +9,11 @@ Samotný prenos môže v závislosti od sieťových podmienok prebiehať priamo 
 \begin{itemize}
     \item \textbf{Application Programming Interface (API):} Súbor volaní a udalostí, zvyčajne viazaných na programovací jazyk.
     \item \textbf{Browser:} Aplikácia pre prístup k webových stránkam alebo aplikáciám.
-    \item \textbf{Data Channel:} Abstrakcia, ktorá umožňuje spracovanie údajov odosielané medzi koncovými bodmi WebRTC formou správ.
+    \item \textbf{Data Channel:} Abstrakcia, ktorá umožňuje spracovanie údajov odosielaných medzi koncovými bodmi WebRTC formou správ.
     \item \textbf{ICE Agent:} Implementácia protokolu ICE.
     \item \textbf{Interactive:} Komunikácia medzi viacerými stranami, kde sa očakáva, že konanie jednej strany môže spôsobiť reakciu druhej strany a túto reakciu môže pozorovať prvá strana, kde celkový čas potrebný na akciu je v rozsahu maximálne stovky milisekúnd.
     \item \textbf{Media:} Zvukový a obrazový obsah.
-    \item \textbf{Media Path:} Cesta, ktorou sa mediálne dáta širia z jedného koncového bodu WebRTC do druhého.
+    \item \textbf{Media Path:} Cesta, ktorou sa mediálne dáta šíria z jedného koncového bodu WebRTC do druhého.
     \item \textbf{Protocol:} Špecifikácia súboru dátových jednotiek, ich zastúpenie a pravidlá ich prenosu s ich definovanou sémantikou.
     \item \textbf{Real-Time Media:} Médiá, kde generovanie a zobrazenie správ prebieha tesne vedľa seba v čase, nie viac ako stovky milisekúnd.
     \item \textbf{SDP Agent:} Implementácia SDP protokolu.
@@ -30,10 +30,10 @@ Pre prehliadač je potrebné špecifikovať protokoly, ktoré sa používajú k 
 Definujú sa preto skupiny funkcií, ktoré sú potrebné v prehliadači. V rámci každej skupiny je dôležité zachovať slobodu inovácií (akákoľvek implementácia schopná komunikovať podľa rozhraní je platná implementácia) a schopnosť globálnej komunikácie (existencia základných špecifikácií nezaťažených otázkami práv duševného vlastníctva a formáty a protokoly špecifikované tak, aby umožnili nezávislú implementáciu).
 
 \begin{itemize}
-    \item \textbf{Data transport:} TCP/UDP a prostriedky na bezpečené nastavenie prepojenia medzi subjektmi
-    \item \textbf{Data framing:} RTP, SCTP, DTLS
-    \item \textbf{Data formats:} Špecifikácie kodekov, špecifikácie formátov a funkčné špecifikácie pre dáta prenášané medzi systémami.
-    \item \textbf{Connection management:} SDP, SIP, XMPP, Jingle
+    \item \textbf{Data transport:} TCP/UDP a prostriedky na bezpečené nastavenie prepojenia medzi subjektmi.
+    \item \textbf{Data framing:} RTP, SCTP, DTLS.
+    \item \textbf{Data formats:} Špecifikácie kodekov, formátov a funkčné špecifikácie pre dáta prenášané medzi systémami.
+    \item \textbf{Connection management:} SDP, SIP, XMPP, Jingle.
     \item \textbf{Presentation and control:} Funkcie a rozhrania, ktoré zabezpečujú interakcie používateľa so systémom.
     \item \textbf{Local system support functions:} Funkcie, ktoré nemusia byť jednotne špecifikované, pretože každý účastník ich môže implementovať podľa vlastného výberu, napr. potlačenie ozveny, lokálne mechanizmy autentifikácie a autorizácie, lokálne nahrávanie rozhovorov.
 \end{itemize}
