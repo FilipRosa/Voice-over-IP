@@ -1,0 +1,45 @@
+.main-view {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Arial";
+}
+
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243247;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243247;
+}
+
+.button-primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.button-success {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: white;
+}
+
+.button-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+.button-primary,
+.button-success,
+.button-danger {
+    -fx-padding: 9 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.text-field,
+.password-field {
+    -fx-pref-height: 36px;
+    -fx-background-radius: 5;
+}

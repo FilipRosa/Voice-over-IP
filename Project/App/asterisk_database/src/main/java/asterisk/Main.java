@@ -16,6 +16,8 @@ public class Main extends Application {
 
         Scene scene = new Scene(loader.load());
 
+        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+
         primaryStage.setTitle("Asterisk databáza");
         primaryStage.setScene(scene);
         primaryStage.setMinWidth(800);
