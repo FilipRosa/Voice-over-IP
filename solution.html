@@ -84,11 +84,118 @@
                         <img src="img/architecture.png">
 
                         <h1 class="mb-4 mt-4">Konfigurácia</h1>
-                        <p class="mb-4">Najprv prebehla inštalácia a spustenie Asterisku podľa <a class="my-link" href="https://computingforgeeks.com/how-to-install-asterisk-pbx-on-ubuntu/">tohto</a> návodu.</p>
+                        <h5>Asterisk</h5>
+                        <span class="mb-4">Najprv prebehla inštalácia a spustenie Asterisku podľa <a class="my-link" href="https://computingforgeeks.com/how-to-install-asterisk-pbx-on-ubuntu/">tohto</a> návodu.</span>
+                        Databázu nainštalujeme a nakonfigurujeme podľa <a class="my-link" href="https://ubuntu.com/server/docs/how-to/databases/install-postgresql/">tohto</a> návodu.
+                        Pre prácu s databázou využijeme oficálne <a class="my-link" href="https://www.postgresql.org/docs/19/index.html">dokumentáciu</a> PostgreSQL.
 
+                        <p class="mb-4 mt-4">
+                            Vytvorili sme 4 tabuľky, ktoré v podstate kopírujú údaje v pjsip.conf, a to <b>users</b> (tabuľka s používateľmi), <b>ps_aors</b> (pripojenie koncových bodov ku contact URI), <b>ps_auths</b> (autentifikačné údaje používateľa) a <b>ps_endpoints</b> (konfigurácia koncových bodov).
+                            V prípade záujmu je možné si zobraziť skript pre vytvorenie jednotlivých tabuliek v zdrojovom kóde aplikácie.
+                            Keďže tieto údaje si načíta Asterisk prostredníctvom ODBC z databáze, môžeme nechať pjsip.conf vo veľmi základnej podobe.
+                        </p>
+
+                        <pre><code class="language-bash">
+                        [global]
+                        type=global
+                        user_agent=Asterisk PBX
+
+                        [transport-udp]
+                        type=transport
+                        protocol=udp
+                        bind=0.0.0.0
+                        </code></pre>
+
+                        <p class="mb-4 mt-4">
+                            Dialplan je nastavený tak, aby nám umožnil registrovať si ľubovoľné telefónne číslo.
+                        </p>
+
+                        <pre><code class="language-bash">
+                        [general]
+                        static=yes
+                        writeprotect=no
+
+                        [globals]
+
+                        [default]
+                        exten => s,1,Answer()
+                         same => n,Playback(hello-world)
+                         same => n,Hangup()
+
+                        [internal]
+                        exten => _X.,1,Dial(PJSIP/${EXTEN},20)
+                         same => n,Hangup()
+
+                        exten => 600,1,Answer()
+                         same => n,Playback(demo-echotest)
+                         same => n,Echo()
+                         same => n,Playback(demo-echodone)
+                         same => n,Hangup()
+                        </code></pre>
+
+                        <p>Pre nastavenie načítavania PJSIP údajov cez ODBC bolo nutné nastaviť zopár súborov:</p>
+
+                        res_odbc.conf:
+                        <pre><code class="language-bash">
+                        [asterisk]
+                        enabled => yes
+                        dsn => asterisk
+                        username => asterisk
+                        password => asterisk
+                        pre-connect => yes
+                        </code></pre>
+
+                        sorcery.conf:
+                        <pre><code class="language-bash">
+                        [res_pjsip]
+                        endpoint=realtime,ps_endpoints
+                        auth=realtime,ps_auths
+                        aor=realtime,ps_aors
+
+                        [res_pjsip_endpoint_identifier_ip]
+                        identify=realtime,ps_endpoint_id_ips
+                        </code></pre>
+
+                        extconfig.conf:
+                        <pre><code class="language-bash">
+                        [settings]
+                        ps_endpoints => odbc,asterisk
+                        ps_auths => odbc,asterisk
+                        ps_aors => odbc,asterisk
+                        </code></pre>
+
+                        modules.conf:
+                        <pre><code class="language-bash">
+                        [modules]
+                        preload => res_odbc.so
+                        preload => res_config_odbc.so
+                        </code></pre>
+
+                        <h5>ODBC</h5>
+                        Konfiguráciu ODBC vykonávame v súbore odbc.ini.
+
+                        <pre><code class="language-bash">
+                        [asterisk]
+                        Description = PostgreSQL connection for Asterisk
+                        Driver = PostgreSQL Unicode
+                        Servername = localhost
+                        Port = 5432
+                        Database = asterisk_db
+                        Username = asterisk
+                        Password = asterisk
+                        </code></pre>
+
+                        <h5>Aplikácia</h5>
+                        Aplikácia bola vytvorená v jazyku Java s použitím JavaFX.
+                        Umožňuje vytvoriť, upraviť a zmazať účty.
+
+                        Po spustení sa pripojí k PostgreSQL databázi na Ubuntu serveri pomocou JDBC, v prípade neexistujúcich tabuliek ich vytvorí a následne umožňuje vykonávať vyššie spomenuté CRUD operácie.
+
+                        <img src="img/application.png">
 
 
                         <h1 class="mb-4 mt-4">Ukážka</h1>
+                        Nasleduje ukážka práce s aplikáciou a jej fungovanie. Pre zjednodušenie je tu namiesto niekoľkých obrázkov nahrané video.
 
 
 
