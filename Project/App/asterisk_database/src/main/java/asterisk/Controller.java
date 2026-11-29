@@ -10,12 +10,6 @@ import java.sql.SQLException;
 
 public class Controller {
     @FXML
-    private TextField displayName;
-
-    @FXML
-    private CheckBox enabled;
-
-    @FXML
     private TextField extension;
 
     @FXML
@@ -72,8 +66,6 @@ public class Controller {
         lastName.setText(user.getLastName());
         extension.setText(user.getExtension());
         sipPassword.setText(user.getSipPassword());
-        displayName.setText(user.getDisplayName());
-        enabled.setSelected(user.isEnabled());
     }
 
     private void clearForm() {
@@ -84,8 +76,6 @@ public class Controller {
         lastName.clear();
         extension.clear();
         sipPassword.clear();
-        displayName.clear();
-        enabled.setSelected(true);
 
         users.getSelectionModel().clearSelection();
     }
@@ -120,8 +110,8 @@ public class Controller {
         user.setLastName(lastName.getText());
         user.setExtension(extension.getText());
         user.setSipPassword(sipPassword.getText());
-        user.setDisplayName(displayName.getText());
-        user.setEnabled(enabled.isSelected());
+        user.setDisplayName(username.getText());
+        user.setEnabled(true);
 
         if (user.getId() == 0) {
             userRepository.insert(user);
