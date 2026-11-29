@@ -16,12 +16,12 @@
 
 <BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="asterisk.Controller">
    <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" styleClass="main-view" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Asterisk databáza" />
-            <Button mnemonicParsing="false" onAction="#newUser" text="Nový" />
-            <Button mnemonicParsing="false" onAction="#saveUser" text="Uložiť" />
-            <Button mnemonicParsing="false" onAction="#deleteUser" text="Zmazať" />
+            <Label styleClass="title" text="Asterisk databáza" />
+            <Button mnemonicParsing="false" onAction="#newUser" styleClass="button-primary" text="Nový" />
+            <Button mnemonicParsing="false" onAction="#saveUser" styleClass="button-success" text="Uložiť" />
+            <Button mnemonicParsing="false" onAction="#deleteUser" styleClass="button-danger" text="Zmazať" />
          </children>
          <opaqueInsets>
             <Insets />
@@ -64,19 +64,19 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <TextField fx:id="displayName" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                  <TextField fx:id="firstName" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="displayName" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <TextField fx:id="firstName" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <CheckBox fx:id="enabled" mnemonicParsing="false" text="Účet aktívny" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                   <Label text="Klapka" GridPane.rowIndex="3" />
                   <Label text="Username:" />
-                  <TextField fx:id="username" GridPane.columnIndex="1" />
+                  <TextField fx:id="username" styleClass="text-field" GridPane.columnIndex="1" />
                   <Label text="Meno:" GridPane.rowIndex="1" />
                   <Label text="Priezvisko:" GridPane.rowIndex="2" />
                   <Label text="SIP heslo" GridPane.rowIndex="4" />
                   <Label text="Zobrazované meno:" GridPane.rowIndex="5" />
-                  <TextField fx:id="lastName" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField fx:id="extension" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <PasswordField fx:id="sipPassword" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <TextField fx:id="lastName" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="extension" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <PasswordField fx:id="sipPassword" styleClass="password-field" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                </children>
             </GridPane>
          </children>
